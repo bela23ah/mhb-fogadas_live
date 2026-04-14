@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHB Fogadóiroda™ – Mikor lesz nem fideszes?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --card: #1a1a24;
+    --accent: #f5c518;
+    --red: #e63946;
+    --green: #2dc653;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --border: #2a2a38;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    background: linear-gradient(180deg, #0d0d15 0%, transparent 100%);
+    padding: 28px 0 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo-area h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .logo-area .subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(229, 57, 70, 0.15);
+    border: 1px solid rgba(229, 57, 70, 0.4);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .subject-card {
+    margin: 24px 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .subject-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+
+  .subject-avatar {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, #2a2a38, #1a1a24);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .subject-info h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .subject-info p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .question-badge {
+    margin-left: auto;
+    background: rgba(245, 197, 24, 0.1);
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .odds-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 600px) {
+    .odds-grid { grid-template-columns: 1fr; }
+  }
+
+  .odds-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .odds-card:hover {
+    border-color: var(--accent);
+    background: #1e1e2c;
+    transform: translateY(-1px);
+  }
+
+  .odds-card.selected {
+    border-color: var(--accent);
+    background: rgba(245, 197, 24, 0.07);
+  }
+
+  .odds-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 10px; right: 12px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .odds-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .odds-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    flex: 1;
+    padding-right: 8px;
+  }
+
+  .odds-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .odds-precision {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .precision-stars { color: var(--accent); letter-spacing: 1px; }
+
+  .custom-bet-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .custom-bet-section h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .custom-bet-section .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .datetime-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 500px) {
+    .datetime-row { grid-template-columns: 1fr; }
+  }
+
+  .input-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .input-group input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.15s;
+  }
+
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .custom-odds-preview {
+    background: rgba(245, 197, 24, 0.05);
+    border: 1px dashed rgba(245, 197, 24, 0.3);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .custom-odds-preview .label { font-size: 0.85rem; color: var(--muted); }
+  .custom-odds-preview .value { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--accent); }
+
+  .betslip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .betslip-empty {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .betslip-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .betslip-item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .betslip-item-header .name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .betslip-item-header .odds-pill {
+    background: rgba(245, 197, 24, 0.15);
+    color: var(--accent);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .betslip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .betslip-row input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 7px 10px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    width: 110px;
+    transition: border-color 0.15s;
+  }
+
+  .betslip-row input:focus { outline: none; border-color: var(--accent); }
+  .betslip-row .currency { font-size: 0.8rem; color: var(--muted); }
+
+  .potential-win { margin-left: auto; font-family: 'Barlow Condensed', sans-serif; }
+  .potential-win .win-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .potential-win .win-amount { font-size: 1.05rem; color: var(--green); font-weight: 700; }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 1rem;
+    transition: color 0.15s;
+    margin-left: auto;
+  }
+  .remove-btn:hover { color: var(--red); }
+
+  .bettor-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .bettor-row input {
+    flex: 1;
+    min-width: 120px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.15s;
+  }
+  .bettor-row input:focus { outline: none; border-color: var(--accent); }
+
+  .btn-place {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-place:hover { background: #ffd73a; transform: translateY(-1px); }
+  .btn-place:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .bets-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .bets-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  .bets-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(42, 42, 56, 0.5);
+    vertical-align: middle;
+  }
+
+  .bets-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .bet-rank { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--muted); width: 30px; }
+  .bettor-name { font-weight: 600; }
+  .bet-prediction { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; }
+  .bet-odds-cell { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--accent); }
+  .bet-stake { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; }
+  .bet-payout { color: var(--green); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; }
+  .no-bets { text-align: center; color: var(--muted); padding: 30px; font-size: 0.9rem; }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-box .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--accent); line-height: 1; }
+  .stat-box .stat-lbl { font-size: 0.7rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  /* Firebase status indicator */
+  .db-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .db-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.3s;
+  }
+  .db-dot.connected { background: var(--green); }
+  .db-dot.error { background: var(--red); }
+
+  footer {
+    text-align: center;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green);
+    color: #000;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .new-bet-row { animation: flashIn 1s ease; }
+  @keyframes flashIn {
+    0% { background: rgba(245, 197, 24, 0.15); }
+    100% { background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo-area">
+        <h1>🎲 MHB FOGADÓIRODA™</h1>
+        <div class="subtitle">Mikor lesz MHB nem fideszes? — munkahelyi tippverseny</div>
+        <div class="db-status">
+          <div class="db-dot" id="dbDot"></div>
+          <span id="dbStatusText">Csatlakozás...</span>
+        </div>
+      </div>
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        ÉLŐFOGADÁS
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="subject-card">
+    <div class="subject-avatar">🕵️</div>
+    <div class="subject-info">
+      <h2>MHB</h2>
+      <p>Mikor lesz nem fideszes? Tippelj az időpontra!</p>
+    </div>
+    <div class="question-badge">
+      FŐPIAC<br>#MHB-EXIT
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-box">
+      <div class="stat-val" id="statBets">—</div>
+      <div class="stat-lbl">Fogadás</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statPool">—</div>
+      <div class="stat-lbl">Pot (MK)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statOdds">—</div>
+      <div class="stat-lbl">Max Odds</div>
+    </div>
+  </div>
+
+  <div class="section-title">📊 Elérhető tippkategóriák — minél pontosabb, annál magasabb odds</div>
+  <div class="odds-grid" id="oddsGrid"></div>
+
+  <div class="section-title">🎯 Egyedi precíziós tipp (exakt dátum + idő)</div>
+  <div class="custom-bet-section">
+    <h3>Sniper tipp – maximális odds</h3>
+    <div class="hint">Adj meg egy konkrét dátumot és időpontot. Minél pontosabb, annál nagyobb a szorzó – és a bukás esélye 😅</div>
+    <div class="datetime-row">
+      <div class="input-group">
+        <label>Dátum</label>
+        <input type="date" id="customDate" min="2025-01-01">
+      </div>
+      <div class="input-group">
+        <label>Időpont (opcionális)</label>
+        <input type="time" id="customTime">
+      </div>
+    </div>
+    <div class="custom-odds-preview">
+      <span class="label">Becsült odds:</span>
+      <span class="value" id="customOddsVal">— add meg a dátumot</span>
+    </div>
+    <button class="btn-place" style="margin-top:12px; width:100%;" onclick="addCustomToBetslip()">➕ Hozzáadás a szelvényhez</button>
+  </div>
+
+  <div class="section-title">🎟️ Szelvény</div>
+  <div class="betslip" id="betslip">
+    <div class="betslip-empty">Válassz kategóriát vagy adj meg egyedi tippet ↑</div>
+  </div>
+
+  <div class="section-title">📋 Leadott fogadások — élő, mindenki látja</div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:28px;">
+    <table class="bets-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Neve</th>
+          <th>Tippje</th>
+          <th>Odds</th>
+          <th>Tét (MK)</th>
+          <th>Várható nyeremény</th>
+        </tr>
+      </thead>
+      <tbody id="betsTableBody">
+        <tr><td colspan="6" class="no-bets">Betöltés...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    MHB Fogadóiroda™ — Kizárólag szórakozási célra · Molnárka (MK) nem valódi pénznem · MHB nem tudja, hogy fogadunk rá
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, push, onValue, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+// ── Firebase konfiguráció ──────────────────────────────────────────
+const firebaseConfig = {
+  databaseURL: "https://mhb-fogadas-default-rtdb.europe-west1.firebasedatabase.app/"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+const betsRef = ref(db, 'fogadasok');
+
+// ── Állapot ───────────────────────────────────────────────────────
+const ODDS_OPTIONS = [
+  { id:'o1', label:'1 hónapon belül',      stars:'★☆☆☆☆', hint:'Azonnali exodus',       baseOdds:1.8  },
+  { id:'o2', label:'1–2 hónapon belül',    stars:'★★☆☆☆', hint:'Reális időkeret',        baseOdds:2.5  },
+  { id:'o3', label:'2–3 hónapon belül',    stars:'★★☆☆☆', hint:'Türelmes várakozó',      baseOdds:3.2  },
+  { id:'o4', label:'3–6 hónapon belül',    stars:'★★★☆☆', hint:'Félév próba',            baseOdds:4.5  },
+  { id:'o5', label:'6–12 hónapon belül',   stars:'★★★☆☆', hint:'Hosszútávú stratégia',   baseOdds:6.0  },
+  { id:'o6', label:'Nem megy el soha 😂',  stars:'★★★★★', hint:'Örök hívő',              baseOdds:12.0 },
+];
+
+let betslipItems = [];
+let selectedOdd  = null;
+let placedBets   = [];   // Firebase-ből töltjük fel
+let isFirstLoad  = true;
+
+// ── Segédfüggvények ───────────────────────────────────────────────
+function esc(s) {
+  return String(s).replace(/[&<>"']/g,
+    c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? 'var(--red)' : 'var(--green)';
+  t.style.color = isError ? '#fff' : '#000';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function setDbStatus(state) {
+  const dot  = document.getElementById('dbDot');
+  const text = document.getElementById('dbStatusText');
+  if (state === 'ok')    { dot.className='db-dot connected'; text.textContent='Élő szinkron'; }
+  if (state === 'error') { dot.className='db-dot error';     text.textContent='Kapcsolati hiba'; }
+  if (state === 'wait')  { dot.className='db-dot';           text.textContent='Csatlakozás...'; }
+}
+
+// ── Odds számítás ─────────────────────────────────────────────────
+function calcCustomOdds(dateStr, timeStr) {
+  if (!dateStr) return null;
+  const now    = new Date();
+  const target = new Date(dateStr + (timeStr ? 'T' + timeStr : 'T12:00'));
+  const diffDays = Math.round((target - now) / 86400000);
+  let base = 7.0 + Math.min(diffDays / 30, 5);
+  if (timeStr) base += 3.5;
+  if (timeStr && !timeStr.endsWith(':00') && !timeStr.endsWith(':30')) base += 2.5;
+  return Math.max(3.5, Math.min(base, 35.0));
+}
+
+// ── Render: odds kártyák ──────────────────────────────────────────
+function renderOdds() {
+  document.getElementById('oddsGrid').innerHTML = ODDS_OPTIONS.map(o => `
+    <div class="odds-card ${selectedOdd === o.id ? 'selected' : ''}" onclick="window._selectOdd('${o.id}')">
+      <div class="odds-header">
+        <div class="odds-label">${o.label}</div>
+        <div class="odds-value">${o.baseOdds.toFixed(2)}x</div>
+      </div>
+      <div class="odds-precision">
+        <span class="precision-stars">${o.stars}</span>
+        <span style="margin-left:6px">${o.hint}</span>
+      </div>
+    </div>`).join('');
+}
+
+window._selectOdd = function(id) {
+  selectedOdd = id;
+  renderOdds();
+  const o = ODDS_OPTIONS.find(x => x.id === id);
+  betslipItems = [{ id, label: o.label, odds: o.baseOdds, stake: 500, bettor: '' }];
+  renderBetslip();
+};
+
+// ── Render: szelvény ──────────────────────────────────────────────
+function renderBetslip() {
+  const slip = document.getElementById('betslip');
+  if (!betslipItems.length) {
+    slip.innerHTML = '<div class="betslip-empty">Válassz kategóriát vagy adj meg egyedi tippet ↑</div>';
+    return;
+  }
+  slip.innerHTML = betslipItems.map((item, i) => `
+    <div class="betslip-item">
+      <div class="betslip-item-header">
+        <span class="name">${esc(item.label)}</span>
+        <span class="odds-pill">${item.odds.toFixed(2)}x</span>
+        <button class="remove-btn" onclick="window._removeItem(${i})">✕</button>
+      </div>
+      <div class="betslip-row">
+        <input type="number" value="${item.stake}" min="1" placeholder="Tét"
+          oninput="window._updateStake(${i}, this.value)" style="width:100px">
+        <span class="currency">Molnárka (MK)</span>
+        <div class="potential-win">
+          <div class="win-label">Nyeremény</div>
+          <div class="win-amount" id="win_${i}">${(item.stake * item.odds).toFixed(0)} MK</div>
+        </div>
+      </div>
+      <div class="bettor-row">
+        <input type="text" placeholder="A te neved..." value="${esc(item.bettor)}"
+          oninput="window._updateBettor(${i}, this.value)">
+        <button class="btn-place" id="placeBtn_${i}" onclick="window._placeBet(${i})">Fogadás leadása 🎲</button>
+      </div>
+    </div>`).join('');
+}
+
+window._removeItem = function(i) {
+  betslipItems.splice(i, 1);
+  selectedOdd = null;
+  renderOdds();
+  renderBetslip();
+};
+window._updateStake = function(i, v) {
+  betslipItems[i].stake = parseFloat(v) || 0;
+  const el = document.getElementById('win_' + i);
+  if (el) el.textContent = (betslipItems[i].stake * betslipItems[i].odds).toFixed(0) + ' MK';
+};
+window._updateBettor = function(i, v) { betslipItems[i].bettor = v; };
+
+// ── Fogadás leadása → Firebase ────────────────────────────────────
+window._placeBet = async function(i) {
+  const item = betslipItems[i];
+  if (!item.bettor.trim())      { showToast('❌ Add meg a neved!', true);  return; }
+  if (!item.stake || item.stake <= 0) { showToast('❌ Adj meg tétet!', true); return; }
+
+  const btn = document.getElementById('placeBtn_' + i);
+  if (btn) { btn.disabled = true; btn.textContent = 'Mentés...'; }
+
+  try {
+    await push(betsRef, {
+      bettor:    item.bettor.trim(),
+      label:     item.label,
+      odds:      item.odds,
+      stake:     item.stake,
+      payout:    parseFloat((item.stake * item.odds).toFixed(0)),
+      timestamp: serverTimestamp()
+    });
+    betslipItems.splice(i, 1);
+    selectedOdd = null;
+    renderOdds();
+    renderBetslip();
+    showToast(`🎉 ${item.bettor} fogadása elmentve!`);
+  } catch(err) {
+    showToast('❌ Hiba a mentésnél: ' + err.message, true);
+    if (btn) { btn.disabled = false; btn.textContent = 'Fogadás leadása 🎲'; }
+  }
+};
+
+// ── Firebase figyelő: valós idejű frissítés ───────────────────────
+onValue(betsRef, (snapshot) => {
+  setDbStatus('ok');
+  placedBets = [];
+  snapshot.forEach(child => {
+    placedBets.push({ key: child.key, ...child.val() });
+  });
+  // Időrend szerint rendezve
+  placedBets.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  renderTable(isFirstLoad ? null : placedBets[placedBets.length - 1]?.key);
+  updateStats();
+  isFirstLoad = false;
+}, (error) => {
+  setDbStatus('error');
+  console.error(error);
+});
+
+// ── Render: fogadások táblázat ────────────────────────────────────
+function renderTable(newKey) {
+  const tbody = document.getElementById('betsTableBody');
+  if (!placedBets.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="no-bets">Még nincs leadott fogadás</td></tr>';
+    return;
+  }
+  tbody.innerHTML = placedBets.map((b, i) => `
+    <tr class="${b.key === newKey ? 'new-bet-row' : ''}">
+      <td class="bet-rank">${i + 1}</td>
+      <td class="bettor-name">${esc(b.bettor)}</td>
+      <td class="bet-prediction">${esc(b.label)}</td>
+      <td class="bet-odds-cell">${Number(b.odds).toFixed(2)}x</td>
+      <td class="bet-stake">${b.stake} MK</td>
+      <td class="bet-payout">${b.payout} MK</td>
+    </tr>`).join('');
+}
+
+// ── Statisztikák ──────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('statBets').textContent = placedBets.length;
+  const pool = placedBets.reduce((s, b) => s + (b.stake || 0), 0);
+  document.getElementById('statPool').textContent = pool;
+  const maxOdds = placedBets.length
+    ? Math.max(...placedBets.map(b => b.odds)).toFixed(2) + 'x'
+    : '—';
+  document.getElementById('statOdds').textContent = maxOdds;
+}
+
+// ── Custom odds input ─────────────────────────────────────────────
+document.getElementById('customDate').addEventListener('input', updateCustomOddsDisplay);
+document.getElementById('customTime').addEventListener('input', updateCustomOddsDisplay);
+
+function updateCustomOddsDisplay() {
+  const d = document.getElementById('customDate').value;
+  const t = document.getElementById('customTime').value;
+  const odds = calcCustomOdds(d, t);
+  document.getElementById('customOddsVal').textContent = odds ? odds.toFixed(2) + 'x' : '— add meg a dátumot';
+}
+
+window.addCustomToBetslip = function() {
+  const d = document.getElementById('customDate').value;
+  const t = document.getElementById('customTime').value;
+  if (!d) { showToast('❌ Adj meg egy dátumot!', true); return; }
+  const odds  = calcCustomOdds(d, t);
+  const label = t ? `${d} ${t}-kor` : `${d} (nap)`;
+  betslipItems = [{ id: 'custom_' + Date.now(), label, odds, stake: 500, bettor: '', isCustom: true }];
+  selectedOdd = null;
+  renderOdds();
+  renderBetslip();
+  showToast('✅ Hozzáadva a szelvényhez!');
+};
+
+// ── Init ──────────────────────────────────────────────────────────
+renderOdds();
+renderBetslip();
+setDbStatus('wait');
+</script>
+</body>
+</html>
